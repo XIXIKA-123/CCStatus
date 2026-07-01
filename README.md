@@ -1,15 +1,22 @@
-# Claude Code Status Float
+# CCStatus
 
-A macOS menu bar app that shows Claude Code session status as a compact floating window. Detects whether Claude Code is actively running or waiting, and displays the current session duration.
+macOS 菜单栏小工具，实时显示 Claude Code 的运行状态和会话时长。
 
-## What It Does
+A macOS menu bar utility that shows Claude Code session status and elapsed time at a glance.
 
-- Sits in the macOS menu bar as `CC`
-- Shows a 90×56px floating status capsule
-- Color-coded by status (Gemini-inspired palette): Running (blue), Waiting (yellow), Thinking (purple), Done (green)
-- Displays session status and elapsed time
-- Detects status from process probing, session files, and Accessibility window titles
-- All observations stay local — no terminal output is stored
+---
+
+**90×56px 浮动胶囊** · 颜色区分状态 · 自动检测 Claude Code 进程
+
+**90×56px floating capsule** · color-coded by status · auto-detects Claude Code process
+
+| 状态 Status | 颜色 Color |
+|---|---|
+| Running / Thinking / Processing | 🔵 Blue |
+| Waiting (等待输入) | 🟡 Yellow |
+| Stale (无变化超10分钟) | 🔴 Red |
+| Active / Done | 🟢 Green |
+| Offline | ⚪ Gray |
 
 ## Run
 
@@ -17,29 +24,25 @@ A macOS menu bar app that shows Claude Code session status as a compact floating
 swift run ClaudeCodeStatusFloat
 ```
 
-The app appears in the macOS menu bar as `CC`. Use the menu to show or hide the floating panel, request Accessibility permission, toggle launch at login, or quit.
+菜单栏出现 `CC` 图标，点击可显示/隐藏面板、授权辅助功能、设置开机启动。
 
-When rebuilding during development, quit the existing `CC` menu bar app before running again so macOS does not show an older executable.
+A `CC` icon appears in the menu bar. Click to show/hide the panel, grant Accessibility permission, or toggle launch at login.
 
-## Checks
-
-This local Command Line Tools install does not expose XCTest/Swift Testing, so the core behavior checks are packaged as a small executable:
+## Build .app
 
 ```bash
-swift run ClaudeCodeStatusCoreChecks
+./build-app.sh
 ```
 
-The checks cover offline detection, waiting-word detection, stale detection, missing Accessibility permission, and status duration handling.
+生成 `build/ClaudeCodeStatusFloat.app`，可拖入 `/Applications`。
 
-## Notes
+Generates `build/ClaudeCodeStatusFloat.app`, ready to drop into `/Applications`.
 
-- macOS-only.
-- Requires Swift 6.0+.
-- Accessibility permission is used for window titles and app/window status only.
-- If Claude Code is running but Accessibility is not granted, the panel still reports an active process and asks for permission to improve project/window details.
-- Screen Recording permission is not requested.
-- Launch at Login works when the executable is run from an app bundle; direct `swift run` development launches may not be registerable by macOS.
-- All file paths are derived from `NSHomeDirectory()`, so the app automatically adapts to the current user.
+## Requirements
+
+- macOS 14+
+- Swift 6.0+
+- Accessibility permission (optional, improves window/project detection)
 
 ## License
 
