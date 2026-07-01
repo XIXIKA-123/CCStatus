@@ -1,10 +1,10 @@
-import ClaudeCodeStatusCore
+import CCStatusCore
 import Foundation
 
 final class StatusPollingService: @unchecked Sendable {
     typealias SnapshotHandler = (SessionSnapshot) -> Void
 
-    private let queue = DispatchQueue(label: "ClaudeCodeStatusFloat.status-polling", qos: .utility)
+    private let queue = DispatchQueue(label: "CCStatus.status-polling", qos: .utility)
     private let processMonitor: ProcessMonitor
     private let windowInspector: AccessibilityWindowInspector
     private let sessionFileProbe: SessionFileProbe

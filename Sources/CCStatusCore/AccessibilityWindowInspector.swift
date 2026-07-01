@@ -16,10 +16,6 @@ public struct AccessibilityWindowInspector {
         _ = AXIsProcessTrustedWithOptions(options)
     }
 
-    public func observeWindows() -> [ObservedWindow] {
-        probeWindows().windows
-    }
-
     public func probeWindows() -> WindowProbeResult {
         guard isAuthorized else {
             return WindowProbeResult(

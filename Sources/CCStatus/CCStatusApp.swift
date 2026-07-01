@@ -1,9 +1,9 @@
 import AppKit
-import ClaudeCodeStatusCore
+import CCStatusCore
 import SwiftUI
 
 @main
-struct ClaudeCodeStatusFloatApp: App {
+struct CCStatusApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     var body: some Scene {

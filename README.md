@@ -1,48 +1,30 @@
 # CCStatus
 
-macOS 菜单栏小工具，实时显示 Claude Code 的运行状态和会话时长。
+macOS 菜单栏工具，看一眼就知道 Claude Code 在干嘛。
 
-A macOS menu bar utility that shows Claude Code session status and elapsed time at a glance.
+A macOS menu bar utility that tells you what Claude Code is doing at a glance.
 
 ---
 
-**90×56px 浮动胶囊** · 颜色区分状态 · 自动检测 Claude Code 进程
+一个 90×56 的浮动胶囊，通过颜色显示 Claude Code 的实时状态：🔵运行中 · 🟡等待输入 · 🔴无响应 · 🟢空闲/完成 · ⚪离线。
 
-**90×56px floating capsule** · color-coded by status · auto-detects Claude Code process
+A 90×56 floating capsule. Color tells the status: 🔵Running · 🟡Waiting · 🔴Stale · 🟢Done · ⚪Offline.
 
-| 状态 Status | 颜色 Color |
-|---|---|
-| Running / Thinking / Processing | 🔵 Blue |
-| Waiting (等待输入) | 🟡 Yellow |
-| Stale (无变化超10分钟) | 🔴 Red |
-| Active / Done | 🟢 Green |
-| Offline | ⚪ Gray |
-
-## Run
+## 运行 / Run
 
 ```bash
-swift run ClaudeCodeStatusFloat
+swift run CCStatus
 ```
 
-菜单栏出现 `CC` 图标，点击可显示/隐藏面板、授权辅助功能、设置开机启动。
-
-A `CC` icon appears in the menu bar. Click to show/hide the panel, grant Accessibility permission, or toggle launch at login.
-
-## Build .app
+## 打包 / Build .app
 
 ```bash
 ./build-app.sh
 ```
 
-生成 `build/ClaudeCodeStatusFloat.app`，可拖入 `/Applications`。
+## 要求 / Requirements
 
-Generates `build/ClaudeCodeStatusFloat.app`, ready to drop into `/Applications`.
-
-## Requirements
-
-- macOS 14+
-- Swift 6.0+
-- Accessibility permission (optional, improves window/project detection)
+- macOS 14+, Swift 6.0
 
 ## License
 

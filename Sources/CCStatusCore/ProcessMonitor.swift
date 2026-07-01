@@ -1,30 +1,14 @@
 import Foundation
 
 public struct ProcessMonitor: Sendable {
-    private let probeProvider: @Sendable () -> ProcessProbeResult
+    private let timeout: TimeInterval
 
     public init(timeout: TimeInterval = 0.8) {
-        self.probeProvider = {
-            Self.loadProcessRows(timeout: timeout)
-        }
-    }
-
-    public init(processRows: @escaping @Sendable () -> [String]) {
-        self.probeProvider = {
-            Self.probeResult(from: processRows())
-        }
-    }
-
-    public func hasClaudeCodeProcess() -> Bool {
-        probe().hasClaudeProcess
+        self.timeout = timeout
     }
 
     public func probe() -> ProcessProbeResult {
-        probeProvider()
-    }
-
-    public func processRows() -> [String] {
-        probe().matchedRows
+        Self.loadProcessRows(timeout: timeout)
     }
 
     private static func loadProcessRows(timeout: TimeInterval) -> ProcessProbeResult {
@@ -59,7 +43,7 @@ public struct ProcessMonitor: Sendable {
         // the process blocks when the buffer fills, causing the timeout
         // to fire on every scan.
         var outputData = Data()
-        let readerQueue = DispatchQueue(label: "ClaudeCodeStatus.ps-reader")
+        let readerQueue = DispatchQueue(label: "CCStatus.ps-reader")
         let readerDone = DispatchSemaphore(value: 0)
         readerQueue.async {
             outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()

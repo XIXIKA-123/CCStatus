@@ -1,4 +1,4 @@
-import ClaudeCodeStatusCore
+import CCStatusCore
 import SwiftUI
 
 struct FloatingDashboardView: View {

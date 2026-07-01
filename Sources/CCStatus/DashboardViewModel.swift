@@ -1,4 +1,4 @@
-import ClaudeCodeStatusCore
+import CCStatusCore
 import Foundation
 
 @MainActor
@@ -11,10 +11,6 @@ final class DashboardViewModel: ObservableObject {
         }
 
         return snapshot.status.displayText
-    }
-
-    var projectText: String {
-        snapshot.projectName ?? "No project"
     }
 
     var durationText: String {

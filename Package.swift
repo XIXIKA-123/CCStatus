@@ -3,35 +3,27 @@
 import PackageDescription
 
 let package = Package(
-    name: "ClaudeCodeStatusFloat",
+    name: "CCStatus",
     platforms: [
         .macOS(.v14)
     ],
     products: [
         .library(
-            name: "ClaudeCodeStatusCore",
-            targets: ["ClaudeCodeStatusCore"]
+            name: "CCStatusCore",
+            targets: ["CCStatusCore"]
         ),
         .executable(
-            name: "ClaudeCodeStatusFloat",
-            targets: ["ClaudeCodeStatusFloat"]
-        ),
-        .executable(
-            name: "ClaudeCodeStatusCoreChecks",
-            targets: ["ClaudeCodeStatusCoreChecks"]
+            name: "CCStatus",
+            targets: ["CCStatus"]
         )
     ],
     targets: [
         .target(
-            name: "ClaudeCodeStatusCore"
+            name: "CCStatusCore"
         ),
         .executableTarget(
-            name: "ClaudeCodeStatusFloat",
-            dependencies: ["ClaudeCodeStatusCore"]
-        ),
-        .executableTarget(
-            name: "ClaudeCodeStatusCoreChecks",
-            dependencies: ["ClaudeCodeStatusCore"]
+            name: "CCStatus",
+            dependencies: ["CCStatusCore"]
         )
     ]
 )
