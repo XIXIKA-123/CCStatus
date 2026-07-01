@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+.superpowers/
+.omo/
+build/
+DerivedData/
+*.xcuserdata/
+*.DS_Store
